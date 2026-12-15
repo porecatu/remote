@@ -80,6 +80,7 @@ pnpm test                             # jest (jest-expo)
 pnpm check                            # typecheck + lint + test
 pnpm start                            # expo start --dev-client (exige development build)
 pnpm exec expo config --type public   # confere a configuração do app
+pnpm build:android                    # AAB de release assinado, local (docs/build-local-android.md); --apk --device <serial> instala o APK
 pnpm fake-host                        # relay + desktop falsos em Node (ws://localhost:8787), URI e QR no terminal
 pnpm real-host                        # lógica do app contra Porecatu e relay reais (test/real-host/README.md); fora do pnpm test
 python scripts/check-spdx.py          # cabeçalho SPDX em todo arquivo (CI)

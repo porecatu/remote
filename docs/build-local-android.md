@@ -34,6 +34,10 @@ O *template* do `prebuild` assina o `release` com a chave de debug. O plugin [`p
 
 O plugin é **opt-in** (`PORECATU_LOCAL_SIGNING=1` durante o `prebuild`): o EAS Build injeta a própria configuração de assinatura, e uma segunda `release` colidiria. O EAS nunca define a variável.
 
+## Script
+
+`pnpm build:android` ([`scripts/build-android.mjs`](../scripts/build-android.mjs)) faz os passos 2 a 4 abaixo e a conferência da assinatura: valida os pré-requisitos (propriedades `PORECATU_*`, keystore, cmake 4.x do SDK), roda o `prebuild` com `PORECATU_LOCAL_SIGNING=1`, confere os quatro marcadores no `build.gradle`, recria o `local.properties`, roda o `bundleRelease` e compara o SHA-256 do AAB com o do keystore, falhando se forem diferentes. Com `pnpm build:android --apk --device <serial>`, gera e instala o APK. Ele **não sobe o `versionCode`**: isso continua à mão (passo 1).
+
 ## Passo a passo
 
 ```bash
