@@ -28,11 +28,12 @@ import { type FetchLike, type Presence, PresenceScheduler, queryAllPresence } fr
 import type { Clock, Scheduler } from "@/session/clock";
 import { type SessionRegistry, statusFor } from "@/session/registry";
 import type { SessionStore } from "@/session/sessionStore";
-import type {
-  DesktopList,
-  DesktopRepository,
-  DesktopStatus,
-  RenameResult,
+import {
+  type DesktopList,
+  type DesktopRepository,
+  type DesktopStatus,
+  type RenameResult,
+  nextStatus,
 } from "@/storage/desktopList";
 
 // ----------------------------------------------------------------- types
@@ -181,12 +182,12 @@ export function createDesktopsController(deps: DesktopsControllerDeps): Desktops
           : withoutKey(state.connecting, id);
     let desktops = state.desktops;
     if (status !== null) {
-      const next: DesktopStatus =
-        status.errorCode === undefined
-          ? { kind: status.kind, at: nowIso() }
-          : { kind: status.kind, at: nowIso(), errorCode: status.errorCode };
       const current = desktops.find((d) => d.id === id);
-      if (current !== undefined && !sameStatus(current.lastStatus, next)) {
+      const next =
+        current === undefined
+          ? undefined
+          : nextStatus(current.lastStatus, status.kind, nowIso(), status.errorCode);
+      if (current !== undefined && next !== undefined && !sameStatus(current.lastStatus, next)) {
         learned.set(id, next);
         desktops = desktops.map((d) => (d.id === id ? { ...d, lastStatus: next } : d));
       }

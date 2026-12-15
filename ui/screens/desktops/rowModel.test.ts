@@ -66,10 +66,10 @@ describe("row texts", () => {
 
   it("composes the screen reader label", () => {
     expect(rowAccessibilityLabel(casa, { kind: "online" }, NOW, pt)).toBe(
-      "Casa, Online, relay relay.exemplo.com.br, última tentativa há 3 min",
+      "Casa, Online, relay relay.exemplo.com.br, última conexão há 3 min",
     );
     expect(rowAccessibilityLabel(casa, { kind: "unknown" }, NOW, en)).toBe(
-      "Casa, Unknown, relay relay.exemplo.com.br, last attempt 3 min ago",
+      "Casa, Unknown, relay relay.exemplo.com.br, last connection 3 min ago",
     );
   });
 });

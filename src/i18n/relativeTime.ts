@@ -2,7 +2,7 @@
 import { createTranslator, type Translator } from "./catalog";
 import type { Locale } from "./locale";
 
-// "When" of the desktop list (last connection attempt, anatomy §4.2): "now",
+// "When" of the desktop list (last successful connection, anatomy §4.2): "now",
 // "3 min ago", "2 h ago", "yesterday", or a short date. The ranges are in
 // elapsed time up to a day, then in calendar days of the device's time zone.
 // The date is built by hand from the catalog: Hermes does not guarantee `Intl`.

@@ -326,6 +326,44 @@ describe("desktops controller: opening", () => {
     expect(r.controller.store.getState().connecting[desktop.id]).toBe(true);
   });
 
+  it("keeps the time of the last connection when an attempt ends offline", async () => {
+    const r = rig();
+    const desktop = await addDesktop(r, r.h.host);
+    await r.controller.load();
+    const pairedAt = desktop.lastStatus.at;
+    const atOf = (): string | undefined =>
+      r.controller.store.getState().desktops.find((d) => d.id === desktop.id)?.lastStatus.at;
+    const storedAtOf = async (): Promise<string | undefined> =>
+      (await r.repository.list()).find((d) => d.id === desktop.id)?.lastStatus.at;
+    const host = r.h.host;
+    host.detach();
+    r.h.time.advance(3_600_000);
+
+    r.controller.open(desktop.id);
+    expect(atOf()).toBe(pairedAt);
+    r.h.network.last().open();
+    expect(kindOf(r, desktop.id)).toBe("offline");
+    expect(atOf()).toBe(pairedAt);
+    await flush();
+    expect(await storedAtOf()).toBe(pairedAt);
+
+  });
+
+  it("moves the time of the last connection when the attempt succeeds", async () => {
+    const r = rig();
+    const desktop = await addDesktop(r, r.h.host);
+    await r.controller.load();
+    r.h.time.advance(3_600_000);
+    const connectedAt = r.h.time.clock.iso();
+
+    r.controller.open(desktop.id);
+    r.h.network.last().open();
+    expect(kindOf(r, desktop.id)).toBe("connected");
+    expect(r.controller.store.getState().desktops[0]?.lastStatus.at).toBe(connectedAt);
+    await flush();
+    expect((await r.repository.list())[0]?.lastStatus.at).toBe(connectedAt);
+  });
+
   it("marks not-paired, and does not open it again", async () => {
     const r = rig(createHarness({ paired: false }));
     const desktop = await addDesktop(r, r.h.host);

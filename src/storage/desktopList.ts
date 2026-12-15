@@ -13,7 +13,7 @@ export type DesktopStatusKind = "connected" | "offline" | "connecting" | "error"
 
 export interface DesktopStatus {
   readonly kind: DesktopStatusKind;
-  /** ISO 8601 UTC instant of the last connection attempt. */
+  /** ISO 8601 UTC instant of the last successful connection (of the pairing, before any). */
   readonly at: string;
   readonly errorCode?: string;
 }
@@ -261,8 +261,24 @@ export function removeDesktop(list: DesktopList, id: string): DesktopList {
 }
 
 /**
- * Records the outcome of the last connection attempt. `errorCode` is kept only
- * when given; an unknown id leaves the list as it is.
+ * The status that follows `previous`. `at` is the instant of the last
+ * successful connection: it only moves when the new kind is "connected", so an
+ * attempt that ends offline, in error or unpaired keeps the earlier time.
+ * `errorCode` is kept only when given.
+ */
+export function nextStatus(
+  previous: DesktopStatus,
+  kind: DesktopStatusKind,
+  at: string,
+  errorCode?: string,
+): DesktopStatus {
+  const instant = kind === "connected" ? at : previous.at;
+  return errorCode === undefined ? { kind, at: instant } : { kind, at: instant, errorCode };
+}
+
+/**
+ * Records the outcome of the last connection attempt (see `nextStatus` for the
+ * time); an unknown id leaves the list as it is.
  */
 export function markDesktopStatus(
   list: DesktopList,
@@ -271,8 +287,9 @@ export function markDesktopStatus(
   at: string,
   errorCode?: string,
 ): DesktopList {
-  const lastStatus: DesktopStatus = errorCode === undefined ? { kind, at } : { kind, at, errorCode };
-  return list.map((d) => (d.id === id ? { ...d, lastStatus } : d));
+  return list.map((d) =>
+    d.id === id ? { ...d, lastStatus: nextStatus(d.lastStatus, kind, at, errorCode) } : d,
+  );
 }
 
 // ---------------------------------------------------------------- persistence

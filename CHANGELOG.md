@@ -17,6 +17,7 @@ Proposto até a medição do render em aparelho. Dívida de verificação no
 
 ### Corrigido
 
+- **Lista de desktops mostrava como "última conexão" a hora de uma tentativa que falhou** (2026-12-15): o horário da linha era regravado a cada mudança de estado, então um desktop offline, com erro ou não pareado ganhava a hora da tentativa, como se tivesse conectado agora. `nextStatus` (`src/storage/desktopList.ts`), usado pelo repositório e pelo controlador da lista, só move o horário quando o estado vira `connected`; nos demais, a linha mantém a hora da última conexão bem-sucedida (a do pareamento, antes de qualquer uma). O rótulo de leitor de tela passa de "última tentativa" para "última conexão" (`desktops.row_a11y` e `desktops.row_a11y_error`). Verificado só por teste automatizado em Node.
 - **Nova aba solta nascia no grupo da aba ativa** (2026-11-23): a linha "Nova aba" da janela mandava `new-tab` sem `group`, que o desktop lê como "onde o `tab.new` criaria", isto é, no grupo da aba ativa (o último grupo da lista, quando era ele). A folha passa a mandar `group: null`, que a especificação 0.7 do protocolo ([ADR-0013 do protocolo](https://github.com/porecatu/protocol/blob/main/docs/adr/0013-nova-aba-solta.md)) define como aba solta, no fim da trilha; da linha de um grupo, continua o id do grupo. O `@porecatu/protocol` regerado do commit `76174da` e o host precisam ser da 0.7: um host 0.6 recusaria o `null`. Verificado só por teste automatizado em Node; o caso novo do `pnpm real-host` ainda não rodou.
 
 ### Adicionado

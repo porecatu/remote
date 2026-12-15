@@ -204,7 +204,7 @@ describe("DesktopsScreen", () => {
     const casa = screen.getByTestId(`desktop-${ID_A}`);
     expect(within(casa).getByText("Online")).toBeTruthy();
     expect(within(casa).getByText("relay.exemplo.com.br · now")).toBeTruthy();
-    expect(casa.props.accessibilityLabel).toBe("Casa, Online, relay relay.exemplo.com.br, last attempt now");
+    expect(casa.props.accessibilityLabel).toBe("Casa, Online, relay relay.exemplo.com.br, last connection now");
     expect(screen.getByTestId(`desktop-${ID_A}-status-leading`, hidden())).toBeTruthy();
 
     // Offline: neutral dot, same line 2.
@@ -216,7 +216,7 @@ describe("DesktopsScreen", () => {
     const build = screen.getByTestId(`desktop-${ID_C}`);
     expect(within(build).getByText("Error")).toBeTruthy();
     expect(within(build).getByText("Relay unreachable · now")).toBeTruthy();
-    expect(build.props.accessibilityLabel).toBe("Build, Error, Relay unreachable, last attempt now");
+    expect(build.props.accessibilityLabel).toBe("Build, Error, Relay unreachable, last connection now");
 
     // Not paired: the hint, two buttons and no menu.
     const antigo = screen.getByTestId(`desktop-${ID_D}`);

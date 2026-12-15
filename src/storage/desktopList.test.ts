@@ -179,13 +179,24 @@ describe("rename, remove and mark", () => {
     expect(removeDesktop(base, "nope")).toHaveLength(2);
   });
 
-  it("marks the status, with and without an error code", () => {
+  it("marks the status, with and without an error code, keeping the time of the last connection", () => {
+    const before = base[0]?.lastStatus.at;
     const withError = markDesktopStatus(base, firstId, "error", T1, "relay-unreachable");
-    expect(withError[0]?.lastStatus).toEqual({ kind: "error", at: T1, errorCode: "relay-unreachable" });
+    expect(withError[0]?.lastStatus).toEqual({ kind: "error", at: before, errorCode: "relay-unreachable" });
     expect(withError[1]).toBe(base[1]);
     const cleared = markDesktopStatus(withError, firstId, "connecting", T1);
-    expect(cleared[0]?.lastStatus).toEqual({ kind: "connecting", at: T1 });
+    expect(cleared[0]?.lastStatus).toEqual({ kind: "connecting", at: before });
     expect(markDesktopStatus(base, "nope", "offline", T1)).toEqual(base);
+  });
+
+  it("moves the time only when the desktop connects", () => {
+    const before = base[0]?.lastStatus.at;
+    const offline = markDesktopStatus(base, firstId, "offline", T1, "host-unavailable");
+    expect(offline[0]?.lastStatus).toEqual({ kind: "offline", at: before, errorCode: "host-unavailable" });
+    const unpaired = markDesktopStatus(offline, firstId, "not-paired", T1);
+    expect(unpaired[0]?.lastStatus.at).toBe(before);
+    const connected = markDesktopStatus(unpaired, firstId, "connected", T1);
+    expect(connected[0]?.lastStatus).toEqual({ kind: "connected", at: T1 });
   });
 
   it("does not mutate its input", () => {
@@ -297,7 +308,7 @@ describe("createDesktopRepository", () => {
     const [desktop] = await repo.list();
     expect(desktop).toMatchObject({
       name: "Novo",
-      lastStatus: { kind: "offline", at: T1, errorCode: "host-unavailable" },
+      lastStatus: { kind: "offline", at: T0, errorCode: "host-unavailable" },
     });
 
     await repo.remove(id);

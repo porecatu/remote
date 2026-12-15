@@ -88,7 +88,7 @@ export function errorReasonKey(errorCode: string | null): MessageKey {
   return "desktops.error_failed";
 }
 
-/** The time of the last attempt ("now", "3 min ago", "yesterday"). */
+/** The time of the last successful connection ("now", "3 min ago", "yesterday"). */
 export function lastAttemptTime(desktop: Desktop, nowMs: number, tr: Translator): string {
   return formatRelativeTime(desktop.lastStatus.at, nowMs, tr);
 }
