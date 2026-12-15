@@ -87,7 +87,7 @@ PRD-000 a 004, ADR-0001 a 0007, arquitetura, CLAUDE.md, verificação de links.
 
 **Entregue (2026-11-16):**
 
-- Projeto Expo SDK 58 (React Native 0.88.1, React 19.3.0, TypeScript 6.0.3 estrito, `expo-router`) com a toolchain do ADR-0007: Node 26.13.0, pnpm 12.17.0, dependências exatas, lockfile.
+- Projeto Expo SDK 59 (React Native 0.89.0, React 19.3.0, TypeScript 6.0.3 estrito, `expo-router`) com a toolchain do ADR-0007: Node 26.13.0, pnpm 12.17.0, dependências exatas, lockfile.
 - CI (`.github/workflows/ci.yml`): `typecheck`, `lint` e `test`; verificação de links, de cabeçalhos SPDX (`scripts/check-spdx.py`) e de licenças das dependências de produção (`scripts/check-licenses.mjs`); DCO nos PRs. Dependabot.
 - Integração do pacote: `@porecatu/protocol` 0.1.0 pelo tarball em `vendor/`, re-exportado só por `src/protocol/`; aleatoriedade por `expo-crypto` instalada antes do pacote, com checagem no arranque.
 - Desktop falso em Node (`tools/fake-host/`, `pnpm fake-host`): relay e desktop num processo, em `127.0.0.1`, com URI e QR em texto, workspace de duas janelas e um painel vivo de 200×60 ([arquitetura](arquitetura.md) §8).

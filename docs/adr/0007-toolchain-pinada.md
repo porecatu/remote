@@ -26,7 +26,7 @@ O app também depende do `@porecatu/protocol`, cuja versão tem de casar com a d
 >
 > - **Node** 26.13.0 em `.nvmrc`; `engines.node` declara o piso `>=26.13.0` (não a versão exata).
 > - **pnpm** 12.17.0, declarado em `packageManager` do `package.json`, mas **instalado globalmente**, sem Corepack; no CI, pela action `pnpm/action-setup`, que lê o `packageManager`. A configuração do pnpm 12 mora em `pnpm-workspace.yaml`, não no `.npmrc`: `nodeLinker: hoisted` (exigência do Metro) e `allowBuilds`, a lista explícita de pacotes cujo script de instalação pode rodar (o pnpm 12 bloqueia os demais). O `.npmrc` mantém `node-linker=hoisted` só para ferramentas que ainda o leem.
-> - **Expo SDK 58** (`expo` 58.0.25, React Native 0.88.1, React 19.3.0) e toda dependência em versão exata, com `pnpm-lock.yaml` commitado.
+> - **Expo SDK 59** (`expo` 59.0.1, React Native 0.89.0, React 19.3.0; subiu do SDK 58 em 2026-12-15) e toda dependência em versão exata, com `pnpm-lock.yaml` commitado.
 > - **`@porecatu/protocol`** do tarball `vendor/porecatu-protocol-0.1.0.tgz` ([ADR-0004](0004-criptografia-em-js-puro.md)).
 > - **Dependabot** em `.github/dependabot.yml`, um PR por dependência (npm e Actions), sem agrupamento.
 

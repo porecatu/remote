@@ -15,6 +15,10 @@ num aparelho**, e o [ADR-0002](docs/adr/0002-render-da-grade-com-skia.md) segue
 Proposto até a medição do render em aparelho. Dívida de verificação no
 [roadmap](docs/roadmap.md).
 
+### Alterado
+
+- **Expo SDK 58 → 59** (2026-12-15, [ADR-0007](docs/adr/0007-toolchain-pinada.md)): `expo` 59.0.1, React Native 0.88.1 → 0.89.0, `react-native-reanimated` 4.8.0, `react-native-worklets` 0.14.0, `react-native-gesture-handler` 3.5.1, `react-native-svg` 15.16.1 e os módulos `expo-*` na 59; `jest-expo` e `eslint-config-expo` na 59.0.0. Tudo em versão exata (as faixas `~` que o `expo install` escreve foram fixadas). `app.config.ts` registra os plugins `expo-localization` e `expo-status-bar`, que o `expo install --fix` pediu. A 59 ainda está na tag `next` do npm (a `latest` é a 58.1.3). `pnpm check` verde (1680 testes em 130 suítes); **sem build nativo, sem aparelho e sem `pnpm real-host`**, e o spike do Skia segue pendente.
+
 ### Corrigido
 
 - **Nova aba solta nascia no grupo da aba ativa** (2026-11-23): a linha "Nova aba" da janela mandava `new-tab` sem `group`, que o desktop lê como "onde o `tab.new` criaria", isto é, no grupo da aba ativa (o último grupo da lista, quando era ele). A folha passa a mandar `group: null`, que a especificação 0.7 do protocolo ([ADR-0013 do protocolo](https://github.com/porecatu/protocol/blob/main/docs/adr/0013-nova-aba-solta.md)) define como aba solta, no fim da trilha; da linha de um grupo, continua o id do grupo. O `@porecatu/protocol` regerado do commit `76174da` e o host precisam ser da 0.7: um host 0.6 recusaria o `null`. Verificado só por teste automatizado em Node; o caso novo do `pnpm real-host` ainda não rodou.
