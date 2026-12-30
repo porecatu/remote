@@ -21,7 +21,7 @@
   "dependencies": {
     "@porecatu/protocol": "file:vendor/porecatu-protocol-0.1.0.tgz",
     "@shopify/react-native-skia": "2.14.0",
-    "expo": "~58.1.0",
+    "expo": "~58.1.4",
     "expo-camera": "58.0.14",
     "expo-clipboard": "58.0.4",
     "expo-constants": "58.0.16",
